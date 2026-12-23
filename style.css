@@ -1,0 +1,137 @@
+:root {
+  --nuit: #1b2350;
+  --encre: #232a55;
+  --encre-douce: #565d87;
+  --neige: #f4f1fa;
+  --givre: #dcd9ec;
+  --rouge: #c8283c;
+  --sapin: #17513f;
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { background: var(--neige); -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100dvh;
+  font: 400 1.0625rem/1.5 Figtree, system-ui, sans-serif;
+  color: var(--encre);
+  background: var(--neige);
+}
+
+/* ── La scène ── */
+.scene {
+  height: clamp(230px, 38dvh, 360px);
+  background: linear-gradient(#1b2350, #35407f 70%, #7c6a9f);
+  overflow: hidden;
+}
+#sapin { display: block; width: 100%; height: 100%; }
+#neige { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+
+.halo { opacity: 0; transition: opacity .8s; }
+.verre { fill: #46538c; transition: fill .5s; }
+.allumee .halo { opacity: .85; }
+.allumee .verre { fill: currentColor; }
+#etoile { color: #ffcf5c; }
+.vient-de .halo { animation: eclat 1.4s ease-out; }
+@keyframes eclat { 0% { opacity: 0 } 25% { opacity: 1 } 40% { opacity: .3 } 60% { opacity: 1 } 100% { opacity: .85 } }
+
+/* ── Le texte ── */
+main {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: .75rem 1.5rem calc(2.5rem + env(safe-area-inset-bottom));
+  outline: none;
+}
+h1 { font: 400 1.85rem/1.15 "Young Serif", Georgia, serif; text-wrap: balance; }
+.intro { margin-top: .6rem; color: var(--encre-douce); }
+.enigme {
+  margin: 1.4rem 0;
+  padding: 0;
+  list-style: none;
+  font: 400 1.25rem/1.4 "Young Serif", Georgia, serif;
+}
+.enigme li + li { margin-top: .55rem; }
+label, .question { display: block; font-weight: 700; margin-bottom: .5rem; }
+
+/* ── Réponse ── */
+.ligne { display: flex; gap: .5rem; }
+input {
+  flex: 1; min-width: 0;
+  font: inherit; font-size: 1.125rem;
+  padding: .75rem .9rem;
+  color: var(--encre); background: #fff;
+  border: 2px solid var(--encre-douce); border-radius: 10px;
+}
+button { font: inherit; font-weight: 700; cursor: pointer; border: 0; border-radius: 10px; touch-action: manipulation; }
+:focus-visible { outline: 3px solid #e59a1c; outline-offset: 2px; }
+main:focus-visible { outline: none; }
+.principal { padding: .85rem 1.25rem; color: #fff; background: var(--rouge); }
+.principal:active { background: #a51d2f; }
+.large { width: 100%; margin-top: 1.5rem; font-size: 1.125rem; }
+.discret { margin-top: .5rem; padding: .7rem 0; color: var(--encre); background: none; text-decoration: underline; text-underline-offset: 4px; }
+.retour { min-height: 1.6rem; margin-top: .6rem; color: var(--rouge); font-weight: 600; }
+.indices { padding: 0; list-style: none; }
+.indices li { margin-top: .5rem; padding: .7rem .9rem; background: var(--givre); border-radius: 10px; }
+.secoue { animation: secoue .35s; }
+@keyframes secoue { 25% { transform: translateX(-7px) } 50% { transform: translateX(6px) } 75% { transform: translateX(-3px) } }
+
+/* ── Lettres et rébus ── */
+.cases, .lettres { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 5px; }
+.lettres { margin-top: .75rem; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.cases button, .lettres button { font: 400 1.35rem/1 "Young Serif", Georgia, serif; color: var(--encre); padding: 0; }
+.cases button { height: 3rem; background: none; border: 2px dashed var(--encre-douce); border-radius: 8px; }
+.cases button.pleine { background: #fff; border-style: solid; }
+.lettres button { height: 3.25rem; color: #fff; background: var(--sapin); }
+.lettres button:disabled { opacity: .18; cursor: default; }
+.tuiles { display: flex; align-items: center; gap: .5rem; margin-top: 1.4rem; }
+.tuiles span {
+  flex: 1; display: grid; place-items: center; height: 5.25rem;
+  font: 400 1.4rem/1 "Young Serif", Georgia, serif; white-space: nowrap;
+  background: #fff; border: 2px solid var(--givre); border-radius: 12px;
+}
+.tuiles span.gros { font-size: 2.6rem; }
+
+/* ── Réussite et cadeau ── */
+.trouve { margin-top: 1.25rem; padding: 1.25rem; color: #fff; background: var(--sapin); border-radius: 14px; }
+.trouve strong { display: block; font: 400 1.6rem/1.2 "Young Serif", Georgia, serif; }
+.trouve p { margin-top: .4rem; }
+.apres { margin-top: 1rem; color: var(--encre-douce); }
+.cadeau { text-align: center; animation: monte .9s ease-out both; }
+.cadeau .surtitre { color: var(--encre-douce); font-weight: 600; }
+.cadeau h1 { margin: .4rem 0 1rem; font-size: clamp(2.1rem, 10vw, 3rem); color: var(--rouge); overflow-wrap: anywhere; }
+.cadeau img { display: block; width: 100%; margin: 0 0 1.25rem; border-radius: 14px; }
+.cadeau .message { font-size: 1.2rem; white-space: pre-line; }
+.cadeau .signature { margin-top: 1.25rem; font: 400 1.3rem "Young Serif", Georgia, serif; }
+.cadeau h1 { font-size: clamp(1.8rem, 8vw, 2.4rem); }
+
+/* ── Le billet ── */
+.b-ombre { margin: 0 0 1.5rem; filter: drop-shadow(0 10px 14px rgb(27 35 80 / .3)); }
+.billet {
+  --coupe: 300px;
+  text-align: left; color: #fdf0cf; background: #fdf0cf; border-radius: 12px; overflow: hidden;
+  -webkit-mask: radial-gradient(circle 11px at 0 var(--coupe), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% var(--coupe), #0000 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 11px at 0 var(--coupe), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% var(--coupe), #0000 98%, #000) right / 51% 100% no-repeat;
+}
+.b-scene { position: relative; height: 300px; }
+.b-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.billet:has(.avec-photo) { --coupe: 440px; }
+.avec-photo { height: 440px; }
+.cadeau .b-scene img { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 0; object-fit: cover; object-position: 50% 0; }
+.avec-photo::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(#04191e00, #04191ed9); }
+.b-artiste, .b-titre { z-index: 1; }
+.b-artiste { position: absolute; top: 18px; left: 20px; font-size: 1.2rem; font-weight: 700; }
+.b-titre {
+  position: absolute; left: 18px; bottom: 20px;
+  font: 800 3.5rem/.92 "Playfair Display", Georgia, serif; text-transform: uppercase; letter-spacing: -.02em;
+  transform: scaleY(1.45); transform-origin: left bottom;
+}
+.b-titre span { display: block; }
+.b-talon { display: grid; grid-template-columns: 1.5fr 1fr; gap: .8rem 1rem; padding: 1.2rem 20px 1.3rem; color: #0a3238; border-top: 2px dashed #0a323866; }
+.b-talon div:last-child { grid-column: 1 / -1; }
+.b-talon dt { font-size: .85rem; color: #41666a; }
+.b-talon dd { margin: 0; font: 400 1.3rem/1.2 "Young Serif", Georgia, serif; }
+@keyframes monte { from { opacity: 0; transform: translateY(28px) } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

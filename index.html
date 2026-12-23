@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1b2350">
+<title>Un message de l'atelier</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 6 88 90H12Z' fill='%23226b57'/><circle cx='50' cy='58' r='11' fill='%23ffc24b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Playfair+Display:wght@800&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="neige" aria-hidden="true"></canvas>
+
+<header class="scene">
+  <svg id="sapin" viewBox="0 0 390 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Sapin de Noël">
+    <defs>
+      <radialGradient id="halo"><stop offset="0" stop-color="#ffcf5c" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf5c" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path d="M-200 262 Q-40 205 90 248 T330 236 T590 250 V340 H-200Z" fill="#46548f"/>
+    <g fill="#2b3a72">
+      <path d="M40 250 58 186 76 250ZM72 252 86 206 100 252ZM312 246 332 178 352 246ZM292 248 303 210 314 248Z"/>
+      <path d="M-60 250 -38 180 -16 250ZM400 250 424 176 448 250Z"/>
+    </g>
+    <rect x="184" y="276" width="22" height="34" fill="#54382f"/>
+    <g class="branches">
+      <path d="M195 142 Q222 214 288 266 Q241 290 195 288 Q149 290 102 266 Q168 214 195 142Z" fill="#17513f"/>
+      <path d="M195 98 Q217 162 266 206 Q231 224 195 223 Q159 224 124 206 Q173 162 195 98Z" fill="#1d614c"/>
+      <path d="M195 50 Q210 108 243 146 Q220 160 195 159 Q170 160 147 146 Q180 108 195 50Z" fill="#26745b"/>
+    </g>
+    <path d="M160 138 Q196 158 226 132 M140 200 Q196 226 248 190 M116 260 Q196 290 272 250" fill="none" stroke="#0d3227" stroke-width="2.5"/>
+    <g id="ampoules"></g>
+    <g id="etoile" transform="translate(195 46)">
+      <circle class="halo" r="62" fill="url(#halo)"/>
+      <path class="verre" d="M0-21 5.6-7.4 20-6.5 8.9 2.9 12.4 17 0 9.3-12.4 17-8.9 2.9-20-6.5-5.6-7.4Z"/>
+    </g>
+    <path d="M-200 306 Q40 276 195 298 T590 292 V340 H-200Z" fill="#f4f1fa"/>
+  </svg>
+</header>
+
+<main id="contenu" tabindex="-1"></main>
+
+<script type="module" src="jeu.js"></script>
+</body>
+</html>
