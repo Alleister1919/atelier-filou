@@ -1,4 +1,5 @@
-import { CHASSE } from "./chasse.js";
+// Adresse unique à chaque visite : le téléphone ne garde jamais de vieux textes.
+const { CHASSE } = await import(`./chasse.js?v=${Date.now()}`);
 
 const { etapes, finale, cadeau, prenom } = CHASSE;
 const contenu = document.getElementById("contenu");
